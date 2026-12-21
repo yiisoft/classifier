@@ -26,8 +26,7 @@ final class Classifier
      */
     private array $attributes = [];
     /**
-     * @var ?string Parent class to search for.
-     * @psalm-var class-string
+     * @var class-string|null Parent class to search for.
      */
     private ?string $parentClass = null;
     /**
@@ -45,8 +44,7 @@ final class Classifier
     }
 
     /**
-     * @param string ...$interfaces Interfaces to search for.
-     * @psalm-param class-string ...$interfaces
+     * @param class-string ...$interfaces Interfaces to search for.
      */
     public function withInterface(string ...$interfaces): self
     {
@@ -57,8 +55,7 @@ final class Classifier
     }
 
     /**
-     * @param string $parentClass Parent class to search for.
-     * @psalm-param class-string $parentClass
+     * @param class-string $parentClass Parent class to search for.
      */
     public function withParentClass(string $parentClass): self
     {
@@ -68,8 +65,7 @@ final class Classifier
     }
 
     /**
-     * @para string ...$attributes Attributes to search for.
-     * @psalm-param class-string ...$attributes
+     * @param class-string ...$attributes Attributes to search for.
      */
     public function withAttribute(string ...$attributes): self
     {
@@ -80,8 +76,7 @@ final class Classifier
     }
 
     /**
-     * @return string[] Classes found.
-     * @psalm-return iterable<class-string>
+     * @return iterable<class-string> Classes found.
      */
     public function find(): iterable
     {
@@ -112,7 +107,7 @@ final class Classifier
 
             $matchedDirs = array_filter(
                 $directories,
-                static fn($directory) => str_starts_with($reflection->getFileName(), $directory),
+                static fn($directory) => str_starts_with($reflection->getFileName(), $directory), // @phpstan-ignore argument.type
             );
 
             if (count($matchedDirs) === 0) {
@@ -150,7 +145,6 @@ final class Classifier
 
     /**
      * Find all PHP files and require each one so these could be further analyzed via reflection.
-     * @psalm-suppress UnresolvableInclude
      */
     private function scanFiles(): void
     {
